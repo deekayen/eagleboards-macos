@@ -63,7 +63,7 @@ struct HelpView: View {
         HelpSection(
             "People sign in",
             [
-                "At the tablet, a youth taps I am a youth and an adult taps I am 21 or older. Each fills in the form.",
+                "At the station by the door, a youth chooses I am a youth and an adult chooses I am 21 or older. Each fills in the form. A tablet or touch screen shows the two as big tiles, and a laptop without a touch screen as buttons to click.",
                 "People who pre-registered on SignUpGenius, and adults who have served before, are recognized by email, and their form fills itself in.",
                 "They appear in the scheduler the moment they register. Youth are numbered P1, P2… if they pre-registered and W1, W2… if they walked in, and the list keeps pre-registered youth ahead of walk-ins.",
                 "An adult who would rather not use the tablet can be signed in on the Mac: choose Adult › Add Adult… (Command-N), or click Add Adult… at the foot of the Adults page. Search the adult history to fill the form in for someone who has served before; Return in the search fills it in from the only match, or goes to the matches to choose one. On the Adult History CSV page, double-click someone, or select them and choose Adult › Sign In for Today, to sign them in for today.",

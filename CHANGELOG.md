@@ -50,6 +50,15 @@ once. The sign-in pages at the door draw the youth and adult tiles alike, return
 to the welcome page after a sign-in, and list a youth for the adult form only
 when they are here for a board of review.
 
+**The sign-in pages suit a laptop at the door** (SPEC.md D-18, amended
+2026-12-03). With a mouse or touchpad, the welcome page's **I am a youth** and
+**I am 21 or older** are ordinary buttons, the same size side by side; a
+tablet, phone, or touch screen still shows the big tiles. At laptop stations
+without touch screens, people tapped the tiles on a screen that takes no touch
+and walked away believing they had signed in. A sign-in with no answer in 15
+seconds now says the scheduler didn't answer and keeps what was typed, where
+"Signing you in…" used to stay up for as long as the network was out.
+
 **A proposed board follows its room's use** (D-24). Switching a free room from
 Final Board to Proposal Review, or back, no longer leaves a proposal in it for
 the other kind of board.

@@ -196,6 +196,27 @@ struct CheckInServerTests {
         #expect(event.adultHistory.count == 1)
     }
 
+    /// A sign-in page that hears nothing in 15 seconds tells the person to try
+    /// again (SPEC.md D-18, amended 2026-12-03), though the first post may have
+    /// arrived. Sending it again updates the same record and keeps its number.
+    @Test func aSignInSentAgainUpdatesTheSameRecord() async throws {
+        let youth = "First=Wren&Last=Walkin&Email=NONE&UnitType=Troop&Unit=1776&BoardType=Final"
+        #expect(try await send("/register-youth", method: .post, form: youth).body == "OK.")
+        #expect(try await send("/register-youth", method: .post, form: youth).body == "OK.")
+        #expect(event.scouts.count == 1, "one youth, not two")
+        #expect(event.scouts.first?.regNum == "W1", "and still the first walk-in")
+        _ = try await send(
+            "/register-youth", method: .post,
+            form: "First=Ned&Last=Next&Email=NONE&UnitType=Troop&Unit=1777&BoardType=Final")
+        #expect(event.scouts.map(\.regNum) == ["W1", "W2"], "the next walk-in is the second")
+
+        let adult = "Email=avery%40example.org&First=Avery&Last=Again&UnitType=Troop&Unit=2001&FinalBoard=Member"
+        #expect(try await send("/register-adult", method: .post, form: adult).body == "OK.")
+        #expect(try await send("/register-adult", method: .post, form: adult).body == "OK.")
+        #expect(event.adults.count == 1, "one adult, not two")
+        #expect(event.adultHistory.count == 1, "and one row in the adult history")
+    }
+
     @Test func lookupsFillTheFormAndNothingMore() async throws {
         try event.mergeSignUps(
             [

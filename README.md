@@ -126,8 +126,9 @@ change what it is used for.
 
 ### 1. People sign in
 
-At the tablet, a youth taps **I am a youth** and an adult taps **I am 21 or
-older**. Each fills in the form. Youth who pre-registered on SignUpGenius, and
+At the station by the door, a youth chooses **I am a youth** and an adult
+chooses **I am 21 or older**: big tiles on a tablet or touch screen, buttons
+on a laptop without one. Each fills in the form. Youth who pre-registered on SignUpGenius, and
 adults who have served before, are recognized by email, and the rest of the
 form fills itself in. A youth is never asked for a phone number or a
 birthdate.
