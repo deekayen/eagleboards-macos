@@ -2,7 +2,7 @@
 
 Versions are CalVer: the release date.
 
-## Unreleased
+## 2026.12.11
 
 **Eagle Boards needs macOS 26 or later** (this changes the requirement from
 macOS 14). On macOS 14 and macOS 15, 2026.09.28 is the last version that opens.
@@ -20,14 +20,83 @@ Command-1 and Command-3; they have no keys now.
 and Disable for Today in the Adult menu. The right-click menu of a youth, an
 adult, or a room lists only what can be done to them now.
 
+**Commands act only on the page that shows what they change.** The inspector,
+the toolbar's next-step button, and the Board menu's steps are on the Event page
+alone, and View › Show Inspector is dimmed on the other pages; the inspector
+used to follow the selected youth onto every page. The Room menu works on the
+Event and Rooms pages, where it used to change the last room selected from any
+page. Add to Board (Command-B), Remove from Board, and Came to Support have left
+the Adult menu, which now holds Add Adult…, Sign In for Today, Mark Gone Home,
+and Mark Back. An adult on the Adults page no longer goes onto a board by a drag
+or a double-click; put adults on a board in the inspector, and link an
+introducer with Link an Adult under With Them.
+
+**More is in the menu bar.** Edit › Find… (Command-F) puts the cursor in the
+scheduler's search, or in Help's own search while Help is in front. Adult › Add
+Adult… takes Command-N. Edit › Delete and the Delete key remove the selected row
+on the Youth, Pre-Registered, Adults, and Rooms pages, asking first as the
+right-click menu does. The Board menu gains Show on Event Page, for a youth
+chosen on Results or Youth, and Unlink Introducer. View › Sort By sorts a table
+page as a click on its heading does. The File menu gains Restart Sign-In Station
+and Open Sign-In Page in Browser, for when the toolbar is hidden. The Dock
+icon's menu opens Scheduler and Sign-In Code, and Help lists every key in its
+Keyboard shortcuts sections.
+
+**Edit › Undo and Redo show what they change.** Chosen from any page, they go to
+the page that shows it: the Event page for a board or a room (the Rooms page, if
+you are on it), and the Adults page for an adult marked gone home or back.
+
 **Remove Room… asks first**, naming the room, and **Edit › Undo** still adds it
 back.
+
+**A renamed room keeps its ID**, as it does in the Java and Windows versions.
+Eagle Boards used to give a renamed room a new ID made from its new name, and it
+told rooms apart by ID. With a rooms file from another version, where room 101
+had been renamed 110, Add Room… refused a new room 101 and accepted a second
+room 110. Eagle Boards now tells rooms apart by name and gives a new room the
+next free ID.
+
+**A sheet shows what stopped it.** When Eagle Boards refused a change in Seat
+Board…, Change Members…, Complete…, or Move Board to Another Room…, its alert
+waited behind the sheet until the sheet closed. The refusal now shows inside the
+sheet, says what to do next, and stays until you change the room, chair,
+members, or result it was about. Return in Find an adult adds the first adult it
+found, in the inspector and in Change Members…, where Return used to press Save
+Changes. While a SignUpGenius import runs, the toolbar, the File menu, Settings,
+and the empty Pre-Registered page say Importing Sign-Ups….
+
+**The keyboard reaches the room cards.** Tab stops on each room card, the arrow
+keys move between them, and Return takes the selected room's next step. After a
+step such as Seat Board…, Start Review, or Postpone, the focus moves to the next
+step's button or the youth's row instead of the window. A page you switch to
+puts the focus in its list or table.
+
+**The pages read in words.** Table headings are spelled out (Sign-In Number,
+Unit Type, Board Type, Final Board Role, Proposal Review Role, Wood Badge, and
+Approved On), an adult who said no thanks to a board type reads No Thanks
+instead of a dash, and units show in full (Troop 1409). On the Adults page, an
+adult on a board has a gray row and an adult gone home a gray italic one.
+Warning text, Chair, and room card borders have more contrast.
+
+**Event dates read as words.** The window's subtitle, File › Open Recent Event,
+the Open Another Event sheet, Room › Copy Rooms From, the Adult History CSV
+page's Last Event column, and the Approved Proposals page's Approved On column
+now say September 22, 2026, in the Mac's date format, where they used to say
+2026-09-22. Last Event says Today for today's. The event folders keep their
+2026-09-22 names.
 
 **Choose the sign-in network.** The sign-in station used to answer on every
 network the Mac was on, a VPN, a virtual machine's bridge, or a phone hotspot
 included. It now serves the Wi-Fi unless you choose another in Settings ›
 General › Network, which appears when the Mac is on more than one network.
 Every Network brings back the old behavior.
+
+**The sign-in status names the event when it is not today's.** File › Open
+Recent Event and File › Open Another Event… move the sign-in station to the
+event they open, and nothing said so. When that event is not today's, the
+toolbar's sign-in status shows a caution symbol with the event's date. Its
+popover and the Sign-In Code window name the event too. Every QR code now has a
+white border wide enough for a camera to read it, in Dark Mode as well.
 
 **A sign-in station that fails to start lets the Mac sleep again.** It used to
 keep the Mac awake until Eagle Boards quit. The quit confirmation now says each
@@ -36,13 +105,27 @@ change is written to disk when it is made.
 **Overdue notices show while Eagle Boards is in front**, for 10 seconds. They
 used to appear only behind another app. Behind another app, the style set for
 Eagle Boards in System Settings › Notifications decides whether one stays, and
-Settings › Timers shows that style and opens System Settings. A notice names
-the youth in full.
+Settings › Timers shows that style and opens System Settings.
+
+**Overdue notices come with Running long off.** Settings › Timers shows a limit
+of 0 as off, yet a Running long of 0 took the timer off the room card of a
+review in progress, and Eagle Boards never sent its overdue notice. Each limit
+is now off by itself: with Running long off, a review is on time until it is
+overdue, and with Overdue off, it runs long without end. Settings › Timers says
+when Running long is at or past Overdue.
+
+**Overdue notices and the Dock count go on with the scheduler window closed.**
+Both stopped when someone closed the scheduler window, though the sign-in
+station went on serving. They now follow the open event, and Eagle Boards checks
+for overdue rooms at the top of each minute, as the room timers go up.
 
 **VoiceOver hears what happens.** VoiceOver announces a step and its Undo, a
 sign-in at the door, a room turning running long or overdue, and the count of
-what a search found. Each row and room card reads as one item. The sentences are
-tested as text; nobody has yet listened to them through VoiceOver.
+what a search found. Each adult row beside a board and in the Seat Board… and
+Change Members… sheets now reads as one item. A youth row says how long they
+have waited in words, and a room card names its members as members. The
+sentences are tested as text; nobody has yet listened to them through
+VoiceOver.
 
 **Start Review names only whoever introduces the youth** (SPEC.md D-23), on a
 board of review; a project proposal review has no introduction and starts at
@@ -57,15 +140,37 @@ tablet, phone, or touch screen still shows the big tiles. At laptop stations
 without touch screens, people tapped the tiles on a screen that takes no touch
 and walked away believing they had signed in. A sign-in with no answer in 15
 seconds now says the scheduler didn't answer and keeps what was typed, where
-"Signing you in…" used to stay up for as long as the network was out.
+"Signing you in…" used to stay up for as long as the network was out. After a
+sign-in that fails, the page puts the focus back on **Sign in**, and a message
+beside **Sign in** no longer lets the bar at the bottom cover the box you are
+typing in.
 
-**A proposed board follows its room's use** (D-24). Switching a free room from
-Final Board to Proposal Review, or back, no longer leaves a proposal in it for
-the other kind of board.
+**A proposed board keeps filling as adults arrive** (SPEC.md D-10, D-12).
+Choosing a room in the inspector, or dropping the youth on a room card, used to
+make the board yours, so a board proposed before enough adults had signed in
+stayed short. It now stays a proposal, in the room you chose while that room is
+free, until you add or remove someone, use Fill the Rest or Clear Board, or make
+someone chair. While the Seat Board… sheet is open, an adult signing in at the
+door no longer changes the members you are checking. Only the board's chair
+reads Chair; anyone else on it who may chair reads Can Chair, and Make Chair on
+their right-click menu, or Board › Chair, hands the chair to them.
+
+**A proposed board follows its room's use** (D-24). When you switch a free room
+Eagle Boards proposed from Final Board to Proposal Review, or back, it withdraws
+that room and proposes one of the right kind, or none. A room you chose for the
+board stays on it.
 
 **Names with a comma stay whole.** A member such as "Lysander Whitmore, Jr."
-was listed as two people on a room card and in the Rooms and Results pages, and
-Change Members opened empty after the app was restarted. Both are fixed.
+was listed as two people on a room card and on the Rooms and Results pages.
+After a restart, Change Members… opened empty for such a board. Once read back
+from the data folder, the name also showed `~` in place of its comma on the
+pages, sheets, alerts, and overdue notices. A board's notes showed `+` in place
+of each line break. All of these are fixed.
+
+**Exports open in Excel with accented names intact.** File › Export Board
+Results… and File › Export List… start each file with a byte-order mark, as the
+Windows version's exports do, so Excel reads it as UTF-8. The data files stay
+as the Java app writes them.
 
 **The sign-in pages refuse a post from another web site.** A page on another
 site could make a browser on the venue network send a sign-in to the Mac; the
@@ -82,14 +187,19 @@ was read as part of the comma before it. When the event was reopened, a youth
 lost their status and board type and an adult their roles, in the adult history
 too. The comma ends the column now, whatever follows it.
 
-**A comma with a combining accent after it no longer makes a second person.**
-Someone with one inside their name got a different ID when the event was
-reopened, so signing in again added them twice, in the adult history too.
+**A data file linked to a drive that is not mounted stops the open.** Eagle
+Boards took a data file that links to an unmounted drive for a missing one, and
+opening the event put a new file in place of the link. For the adult history,
+that meant a new, empty history in place of the one on the drive. Eagle Boards
+now says why it could not open the event, on the welcome screen, in the Open
+Another Event sheet, or in an alert over the event already open, and opens
+nothing.
 
-**A data folder that cannot be read stops the open.** A file that existed but
-could not be read, or a link pointing at an unmounted drive, was treated as
-missing, and opening the event started a new, empty adult history over it.
-Eagle Boards now shows the existing alert and opens nothing.
+**Eagle Boards says when it starts a new adult history** (SPEC.md D-9). When
+Eagle Boards opens a data folder with no adult history, it starts an empty one,
+and an alert now names its path, so someone who chose the wrong folder can pick
+the right one with File › Choose Data Folder…. That command now keeps a new
+folder only once its event opens.
 
 **Adults sort by name as people read it.** "de Silva" no longer lands after
 "Zimmer" in the adult pickers, and Start Over in the Add
